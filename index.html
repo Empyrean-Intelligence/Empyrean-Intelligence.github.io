@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
 
@@ -112,6 +112,45 @@
         <div class="prose">
           <h2>What we have achieved</h2>
 
+          <!-- compounding_cycles_v2 run_1, pre-registered, locked test of 90 problems: self-improving 37 (start) -> 69 (round 3)
+               -> 85 (round 6); the same training on a fixed set, step-matched: 35 (round 5), 11 (round 6), from the same start.
+               Only measured points carry dots. Text approved by the user 2026-12-01. -->
+          <div class="result">
+            <h3>It keeps improving itself: 37 &rarr; 85.</h3>
+            <p class="result-proof">Six rounds, training only on programs it wrote that passed exact checks, on 90 locked
+              problems it never trained on. The same training on a fixed set: 35, then 11. The rule was written before the run.</p>
+            <figure class="climb compound" data-compound>
+              <svg class="climb-svg compound-svg" viewBox="0 0 660 260" role="img"
+                   aria-label="Problems solved, of 90 locked test problems. Training on its own checked programs: 37 at the start, 69 after three rounds, 85 after six. The same training on a fixed set: 35 after five rounds, 11 after six.">
+                <line class="climb-grid" x1="60" y1="30" x2="420" y2="30"/>
+                <line class="climb-grid" x1="60" y1="93.3" x2="420" y2="93.3"/>
+                <line class="climb-grid" x1="60" y1="156.7" x2="420" y2="156.7"/>
+                <line class="climb-axis" x1="60" y1="220" x2="420" y2="220"/>
+                <text class="climb-tick" x="60" y="248" text-anchor="middle">start</text>
+                <text class="climb-tick" x="240" y="248" text-anchor="middle">3</text>
+                <text class="climb-tick" x="360" y="248" text-anchor="middle">5</text>
+                <text class="climb-tick" x="420" y="248" text-anchor="middle">6 rounds</text>
+                <path class="climb-path climb-down" d="M60 141.9 L360 146.1 L420 196.8"/>
+                <path class="climb-path climb-up" d="M60 141.9 L240 74.3 L420 40.6"/>
+                <circle class="climb-dot-start" cx="60" cy="141.9" r="6"/>
+                <text class="climb-num climb-num-start" x="44" y="150" text-anchor="end">37</text>
+                <g class="compound-late">
+                  <circle class="climb-dot-up" cx="240" cy="74.3" r="5"/>
+                  <text class="climb-num climb-num-up compound-num-mid" x="240" y="58" text-anchor="middle">69</text>
+                  <circle class="climb-dot-up" cx="420" cy="40.6" r="7"/>
+                  <text class="climb-num climb-num-up" x="438" y="54">85</text>
+                  <text class="climb-label climb-label-up" x="438" y="80">its own checked programs</text>
+                  <circle class="climb-dot-down" cx="360" cy="146.1" r="5"/>
+                  <text class="climb-num climb-num-down compound-num-mid" x="360" y="172" text-anchor="middle">35</text>
+                  <circle class="climb-dot-down" cx="420" cy="196.8" r="5"/>
+                  <text class="climb-num climb-num-down" x="438" y="205">11</text>
+                  <text class="climb-label climb-label-down" x="438" y="230">same training, fixed set</text>
+                </g>
+              </svg>
+              <figcaption class="compound-note">Problems solved, of 90 locked test problems. Dots are measurements.</figcaption>
+            </figure>
+          </div>
+
           <!-- Short headlines, one proof line each (user-approved text, 2026-11-20). Sources: experience_frontier_free_t4_v1
                and its seed-1 replicate; rl_depth_loop_v1 depth-4 skill, account A; proposer_solver_externalisation_v2 run A -->
           <div class="result">
@@ -186,5 +225,6 @@
   <script src="js/orbit.js?v=15"></script>
   <script src="js/rocket.js?v=1"></script>
   <script src="js/climb.js?v=1"></script>
+  <script src="js/compound.js?v=1"></script>
 </body>
 </html>

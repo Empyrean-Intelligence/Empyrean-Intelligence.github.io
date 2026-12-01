@@ -1646,3 +1646,47 @@ a:focus-visible, button:focus-visible {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   It keeps improving itself (achieved section): the same chart language as the
+   climb; the lines draw when the chart scrolls into view (js/compound.js).
+   Without JS, or with reduced motion, the final chart shows.
+   ========================================================================== */
+.compound {
+  margin: var(--space-3) 0 0;
+}
+
+.compound .climb-svg {
+  max-height: none;
+}
+
+.compound-num-mid {
+  font-size: 20px;
+}
+
+.compound-note {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.compound--ready .climb-path {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+}
+
+.compound--ready .compound-late {
+  opacity: 0;
+}
+
+.compound--ready.compound--ran .climb-path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.compound--ready.compound--ran .compound-late {
+  opacity: 1;
+  transition: opacity 0.5s ease 1.2s;
+}
