@@ -1,7 +1,7 @@
-// The self-taught climb on the homepage: press to run.
-// Numbers: experience_frontier_free_t4_v1 (seed 0) -- 15 -> 44 of 280 unseen problems from its own exactly-checked
-// attempts; the same training with a coin-flip reward ended at 0. Only measured endpoints are drawn (before, after).
-// Without JS the final chart shows; with JS it starts at "before" and draws on press. Zero dependencies.
+// The hero chart on the homepage: press to run. Since 2026-12-01 it shows the best result first:
+// compounding_cycles_v2 run_1, locked test of 90 -- training on its own checked programs 37 -> 69 -> 85 over six rounds;
+// the same training on a fixed set 35, then 11. The numbers and points live in index.html; this file only animates them.
+// Without JS the final chart shows; with JS it starts at the start point and draws on press. Zero dependencies.
 (function () {
   'use strict';
 

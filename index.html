@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 
@@ -51,41 +51,47 @@
           <span class="eyebrow">Empyrean Intelligence</span>
           <h1 class="hero-mission">We are building superintelligence.</h1>
 
-          <!-- The self-taught climb, press to run: experience_frontier_free_t4_v1 (seed 0) 15 -> 44 of 280; coin-flip 0 -->
+          <!-- The best result first (user, 2026-12-01), press to run: compounding_cycles_v2 run_1, pre-registered, locked test of
+               90 problems -- self-improving 37 (start) -> 69 (round 3) -> 85 (round 6); the same training on a fixed set,
+               step-matched: 35 (round 5), 11 (round 6). Only measured points carry dots. -->
           <figure class="climb" data-climb>
             <figcaption class="climb-head">
               <span class="eyebrow">Where it starts</span>
-              <span class="climb-start">15 of 280 problems it had never seen</span>
+              <span class="climb-start">37 of 90 locked problems it never trained on</span>
             </figcaption>
             <svg class="climb-svg" viewBox="0 0 560 300" role="img"
-                 aria-label="Before: 15 of 280 unseen problems solved. After teaching itself from its own checked attempts: 44. The same training with a coin-flip reward: 0.">
+                 aria-label="Problems solved, of 90 locked test problems. Training on its own checked programs: 37 at the start, 69 after three rounds, 85 after six. The same training on a fixed set: 35 after five rounds, 11 after six.">
               <line class="climb-grid" x1="40" y1="30" x2="380" y2="30"/>
-              <line class="climb-grid" x1="40" y1="76.4" x2="380" y2="76.4"/>
-              <line class="climb-grid" x1="40" y1="122.8" x2="380" y2="122.8"/>
-              <line class="climb-grid" x1="40" y1="169.2" x2="380" y2="169.2"/>
-              <line class="climb-grid" x1="40" y1="215.6" x2="380" y2="215.6"/>
+              <line class="climb-grid" x1="40" y1="107.3" x2="380" y2="107.3"/>
+              <line class="climb-grid" x1="40" y1="184.7" x2="380" y2="184.7"/>
               <line class="climb-axis" x1="40" y1="262" x2="380" y2="262"/>
-              <text class="climb-tick" x="60" y="290" text-anchor="middle">before</text>
-              <text class="climb-tick" x="360" y="290" text-anchor="middle">after</text>
-              <path class="climb-path climb-up" d="M60 192.4 L360 57.8"/>
-              <path class="climb-path climb-down" d="M60 192.4 L360 262"/>
-              <circle class="climb-dot-start" cx="60" cy="192.4" r="6"/>
-              <text class="climb-num climb-num-start" x="44" y="200" text-anchor="end">15</text>
+              <text class="climb-tick" x="60" y="290" text-anchor="middle">start</text>
+              <text class="climb-tick" x="210" y="290" text-anchor="middle">3</text>
+              <text class="climb-tick" x="310" y="290" text-anchor="middle">5</text>
+              <text class="climb-tick" x="360" y="290" text-anchor="middle">6 rounds</text>
+              <path class="climb-path climb-down" d="M60 166.6 L310 171.8 L360 233.6"/>
+              <path class="climb-path climb-up" d="M60 166.6 L210 84.1 L360 42.9"/>
+              <circle class="climb-dot-start" cx="60" cy="166.6" r="6"/>
+              <text class="climb-num climb-num-start" x="44" y="175" text-anchor="end">37</text>
               <g class="climb-end">
-                <circle class="climb-dot-up" cx="360" cy="57.8" r="7"/>
-                <text class="climb-num climb-num-up" x="378" y="70" data-count-from="15" data-count-to="44">44</text>
-                <circle class="climb-dot-down" cx="360" cy="262" r="5"/>
-                <text class="climb-num climb-num-down" x="378" y="270" data-count-from="15" data-count-to="0">0</text>
+                <circle class="climb-dot-up" cx="360" cy="42.9" r="7"/>
+                <text class="climb-num climb-num-up" x="378" y="56" data-count-from="37" data-count-to="85">85</text>
+                <circle class="climb-dot-down" cx="360" cy="233.6" r="5"/>
+                <text class="climb-num climb-num-down" x="378" y="242" data-count-from="37" data-count-to="11">11</text>
               </g>
               <g class="climb-late">
-                <text class="climb-label climb-label-up" x="378" y="94">its own checked attempts</text>
-                <text class="climb-label climb-label-down" x="378" y="240">coin-flip reward</text>
+                <circle class="climb-dot-up" cx="210" cy="84.1" r="5"/>
+                <text class="climb-num climb-num-up compound-num-mid" x="210" y="68" text-anchor="middle">69</text>
+                <circle class="climb-dot-down" cx="310" cy="171.8" r="5"/>
+                <text class="climb-num climb-num-down compound-num-mid" x="300" y="197" text-anchor="end">35</text>
+                <text class="climb-label climb-label-up" x="378" y="82">its own checked programs</text>
+                <text class="climb-label climb-label-down" x="378" y="266">same training, fixed set</text>
               </g>
             </svg>
             <div class="climb-actions">
-              <button type="button" class="climb-run" data-climb-run data-again="Again" hidden>Let it teach itself</button>
+              <button type="button" class="climb-run" data-climb-run data-again="Again" hidden>Let it improve itself</button>
             </div>
-            <p class="climb-line" data-climb-line>It taught itself.</p>
+            <p class="climb-line" data-climb-line>It keeps improving itself.</p>
           </figure>
 
           <p class="hero-position">
@@ -119,36 +125,6 @@
             <h3>It keeps improving itself: 37 &rarr; 85.</h3>
             <p class="result-proof">Six rounds, training only on programs it wrote that passed exact checks, on 90 locked
               problems it never trained on. The same training on a fixed set: 35, then 11. The rule was written before the run.</p>
-            <figure class="climb compound" data-compound>
-              <svg class="climb-svg compound-svg" viewBox="0 0 660 260" role="img"
-                   aria-label="Problems solved, of 90 locked test problems. Training on its own checked programs: 37 at the start, 69 after three rounds, 85 after six. The same training on a fixed set: 35 after five rounds, 11 after six.">
-                <line class="climb-grid" x1="60" y1="30" x2="420" y2="30"/>
-                <line class="climb-grid" x1="60" y1="93.3" x2="420" y2="93.3"/>
-                <line class="climb-grid" x1="60" y1="156.7" x2="420" y2="156.7"/>
-                <line class="climb-axis" x1="60" y1="220" x2="420" y2="220"/>
-                <text class="climb-tick" x="60" y="248" text-anchor="middle">start</text>
-                <text class="climb-tick" x="240" y="248" text-anchor="middle">3</text>
-                <text class="climb-tick" x="360" y="248" text-anchor="middle">5</text>
-                <text class="climb-tick" x="420" y="248" text-anchor="middle">6 rounds</text>
-                <path class="climb-path climb-down" d="M60 141.9 L360 146.1 L420 196.8"/>
-                <path class="climb-path climb-up" d="M60 141.9 L240 74.3 L420 40.6"/>
-                <circle class="climb-dot-start" cx="60" cy="141.9" r="6"/>
-                <text class="climb-num climb-num-start" x="44" y="150" text-anchor="end">37</text>
-                <g class="compound-late">
-                  <circle class="climb-dot-up" cx="240" cy="74.3" r="5"/>
-                  <text class="climb-num climb-num-up compound-num-mid" x="240" y="58" text-anchor="middle">69</text>
-                  <circle class="climb-dot-up" cx="420" cy="40.6" r="7"/>
-                  <text class="climb-num climb-num-up" x="438" y="54">85</text>
-                  <text class="climb-label climb-label-up" x="438" y="80">its own checked programs</text>
-                  <circle class="climb-dot-down" cx="360" cy="146.1" r="5"/>
-                  <text class="climb-num climb-num-down compound-num-mid" x="360" y="172" text-anchor="middle">35</text>
-                  <circle class="climb-dot-down" cx="420" cy="196.8" r="5"/>
-                  <text class="climb-num climb-num-down" x="438" y="205">11</text>
-                  <text class="climb-label climb-label-down" x="438" y="230">same training, fixed set</text>
-                </g>
-              </svg>
-              <figcaption class="compound-note">Problems solved, of 90 locked test problems. Dots are measurements.</figcaption>
-            </figure>
           </div>
 
           <!-- Short headlines, one proof line each (user-approved text, 2026-11-20). Sources: experience_frontier_free_t4_v1
@@ -157,6 +133,31 @@
             <h3>It taught itself: 15 &rarr; 44.</h3>
             <p class="result-proof">Of 280 problems it had never seen, from its own checked attempts. With a coin-flip reward
               instead: 0. A second run: 20 &rarr; 37.</p>
+            <!-- The self-taught climb (the hero chart until 2026-12-01), static: experience_frontier_free_t4_v1 (seed 0)
+                 15 -> 44 of 280; coin-flip 0. Only measured endpoints are drawn. -->
+            <figure class="climb compound">
+              <svg class="climb-svg" viewBox="0 0 560 300" role="img"
+                   aria-label="Before: 15 of 280 unseen problems solved. After teaching itself from its own checked attempts: 44. The same training with a coin-flip reward: 0.">
+                <line class="climb-grid" x1="40" y1="30" x2="380" y2="30"/>
+                <line class="climb-grid" x1="40" y1="76.4" x2="380" y2="76.4"/>
+                <line class="climb-grid" x1="40" y1="122.8" x2="380" y2="122.8"/>
+                <line class="climb-grid" x1="40" y1="169.2" x2="380" y2="169.2"/>
+                <line class="climb-grid" x1="40" y1="215.6" x2="380" y2="215.6"/>
+                <line class="climb-axis" x1="40" y1="262" x2="380" y2="262"/>
+                <text class="climb-tick" x="60" y="290" text-anchor="middle">before</text>
+                <text class="climb-tick" x="360" y="290" text-anchor="middle">after</text>
+                <path class="climb-path climb-up" d="M60 192.4 L360 57.8"/>
+                <path class="climb-path climb-down" d="M60 192.4 L360 262"/>
+                <circle class="climb-dot-start" cx="60" cy="192.4" r="6"/>
+                <text class="climb-num climb-num-start" x="44" y="200" text-anchor="end">15</text>
+                <circle class="climb-dot-up" cx="360" cy="57.8" r="7"/>
+                <text class="climb-num climb-num-up" x="378" y="70">44</text>
+                <circle class="climb-dot-down" cx="360" cy="262" r="5"/>
+                <text class="climb-num climb-num-down" x="378" y="270">0</text>
+                <text class="climb-label climb-label-up" x="378" y="94">its own checked attempts</text>
+                <text class="climb-label climb-label-down" x="378" y="240">coin-flip reward</text>
+              </svg>
+            </figure>
             <p class="result-ambition"><em>The ambitious version:</em> a machine that keeps teaching itself past its own
               starting ceiling, with no human data.</p>
           </div>
@@ -224,7 +225,6 @@
   <script src="js/main.js"></script>
   <script src="js/orbit.js?v=15"></script>
   <script src="js/rocket.js?v=1"></script>
-  <script src="js/climb.js?v=1"></script>
-  <script src="js/compound.js?v=1"></script>
+  <script src="js/climb.js?v=2"></script>
 </body>
 </html>
