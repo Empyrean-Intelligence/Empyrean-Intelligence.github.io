@@ -382,8 +382,27 @@ a:focus-visible, button:focus-visible {
 }
 
 /* the climb sits directly under the headline, so it needs less air above it than it did under a paragraph */
-.mission .hero-mission + .climb {
+.mission .hero-mission + .climb,
+.mission .hero-product + .climb {
   margin-top: var(--space-4);
+}
+
+/* the product line under the headline (user, 2026-12-03) */
+.hero-product {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 62ch;
+  margin: 0 0 var(--space-2);
+}
+
+/* one small proof line under the climb: what it learned, what it kept */
+.climb-proof {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: var(--space-2) 0 var(--space-4);
 }
 
 /* What we have achieved: its own section, after the destination band */
