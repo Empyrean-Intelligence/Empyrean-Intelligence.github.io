@@ -48,6 +48,9 @@ const allowedNumbers = new Set([
   // homepage 2026-12-01 and 2026-12-03 (user-approved): compounding_cycles_v2 run_1 locked H3 of 90 -- S0 37, S3 69 (round 3),
   // S6 85 (round 6); replay C5 35, C6 11; RETAIN6 S6 6 of 6, PYTHON-12 S6 12 of 12. 01 / 03 = the approval dates in comments
   '69', '85', '90', '01', '03',
+  // homepage 2026-12-07: compounding_outside_bank_v1 verdict, pooled H3 + H4 = 180 locked -- S6 170 vs O6 150 (180 and
+  // 150 already listed above)
+  '170',
 ]);
 
 const files = [
