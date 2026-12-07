@@ -38,8 +38,14 @@
     const toggle = document.querySelector('.theme-toggle');
     if (!toggle) return;
 
-    // A saved choice wins; otherwise the site's own world, deep space (dark-first since 2026-12-07, whatever the OS)
-    const savedTheme = localStorage.getItem('turing-theme');
+    // A saved choice wins; otherwise the site's own world, deep space (dark-first since 2026-12-07, whatever the OS).
+    // New key on 2026-12-07: a 'light' saved under the old key 'turing-theme' (when the site followed the OS) must not
+    // override the dark default, so the old key is dropped and only a choice made on the dark-first site is kept.
+    const THEME_KEY = 'empyrean-theme';
+    try { localStorage.removeItem('turing-theme'); } catch (e) { /* storage blocked: nothing saved anyway */ }
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { savedTheme = null; }
+    if (savedTheme !== 'light' && savedTheme !== 'dark') savedTheme = null;
     if (savedTheme) {
       document.documentElement.setAttribute('data-theme', savedTheme);
       updateToggleText(toggle, savedTheme);
@@ -52,7 +58,7 @@
       const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
       document.documentElement.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('turing-theme', nextTheme);
+      try { localStorage.setItem(THEME_KEY, nextTheme); } catch (e) { /* storage blocked: the choice lasts this page */ }
       updateToggleText(toggle, nextTheme);
     });
   }
