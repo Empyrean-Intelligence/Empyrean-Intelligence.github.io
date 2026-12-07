@@ -38,27 +38,18 @@
     const toggle = document.querySelector('.theme-toggle');
     if (!toggle) return;
 
-    // Check localStorage or default to system preference
+    // A saved choice wins; otherwise the site's own world, deep space (dark-first since 2026-12-07, whatever the OS)
     const savedTheme = localStorage.getItem('turing-theme');
     if (savedTheme) {
       document.documentElement.setAttribute('data-theme', savedTheme);
       updateToggleText(toggle, savedTheme);
     } else {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      updateToggleText(toggle, prefersDark ? 'dark' : 'light');
+      updateToggleText(toggle, 'dark');
     }
 
     toggle.addEventListener('click', function () {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      let nextTheme;
-      if (currentTheme === 'dark') {
-        nextTheme = 'light';
-      } else if (currentTheme === 'light') {
-        nextTheme = 'dark';
-      } else {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        nextTheme = prefersDark ? 'light' : 'dark';
-      }
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
       document.documentElement.setAttribute('data-theme', nextTheme);
       localStorage.setItem('turing-theme', nextTheme);

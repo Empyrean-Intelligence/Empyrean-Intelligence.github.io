@@ -1,12 +1,15 @@
 /* ==========================================================================
    Empyrean Intelligence - Machines that learn from experience they can verify
-   Design System: Instrument Panel / Lab Notebook
+   Design System (2026-12-07): The Archive at Lightspeed -- deep space by default (a cinematic title card, a starfield,
+   cockpit displays), the results kept as entries in an archive (one spine, one gold node each). Light theme: the same
+   archive by daylight. Display: Michroma (wide caps, used only for titles); reading: Newsreader; data: JetBrains Mono.
    ========================================================================== */
 
 :root {
   /* Fonts */
+  --font-display: "Michroma", "JetBrains Mono", ui-monospace, monospace;
   --font-serif: "Newsreader", Georgia, serif;
-  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Newsreader", Georgia, serif;   /* no sans face since the 2026-12-07 redesign; kept as an alias */
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Spacing Scale (8px base) */
@@ -23,85 +26,55 @@
   --width-prose: 68ch;
   --width-site: 1080px;
 
-  /* Light Theme (default) */
-  --bg: #F3F1EC;           /* paper */
-  --ink: #17191C;          /* ink */
-  --muted: #5B6068;        /* muted ink */
-  --rule: #D6D2C8;         /* rule */
-  --signal: #0F6E6A;       /* teal signal */
-  --signal-bg: rgba(15, 110, 106, 0.08);
-  --warning: #B5541C;      /* broken / fails state */
-  --warning-bg: rgba(181, 84, 28, 0.08);
+  /* Deep space: the default world for every visitor (deliberately dark-first; no prefers-color-scheme switch).
+     The toggle stamps data-theme="light" for the archive by daylight. */
+  --bg: #05070D;           /* void, a little blue */
+  --ink: #ECE6D8;          /* starlight */
+  --muted: #8D95A8;        /* nebula grey */
+  --rule: #1C2333;         /* hairline */
+  --signal: #E9B44C;       /* imperial gold: the model's own arm, links, actions */
+  --signal-bg: rgba(233, 180, 76, 0.10);
+  --other: #7FA6DB;        /* steel blue: every comparison arm in the charts */
+  --warning: #E07A45;      /* broken / fails state (research pages) */
+  --warning-bg: rgba(224, 122, 69, 0.10);
 
-  --surface: #ECE8E0;
-  --surface-subtle: #FAF9F6;
-  --terminal-bg: #1A1D20;
-  --terminal-ink: #ECEAE4;
-  --diff-del-bg: rgba(181, 84, 28, 0.12);
-  --diff-del-text: #8C370B;
-  --diff-add-bg: rgba(15, 110, 106, 0.12);
-  --diff-add-text: #0B4F4C;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101214;         /* ground */
-    --ink: #E7E4DD;        /* ink */
-    --muted: #9AA0A8;      /* muted */
-    --rule: #2A2E33;       /* rule */
-    --signal: #4FB3AC;     /* teal signal */
-    --signal-bg: rgba(79, 179, 172, 0.1);
-    --warning: #E07A45;    /* broken / fails state */
-    --warning-bg: rgba(224, 122, 69, 0.1);
-
-    --surface: #181B1F;
-    --surface-subtle: #14171A;
-    --terminal-bg: #0B0D0E;
-    --terminal-ink: #E7E4DD;
-    --diff-del-bg: rgba(224, 122, 69, 0.18);
-    --diff-del-text: #FFA575;
-    --diff-add-bg: rgba(79, 179, 172, 0.18);
-    --diff-add-text: #7FE5DE;
-  }
-}
-
-/* Explicit data-theme override if toggled */
-[data-theme="light"] {
-  --bg: #F3F1EC;
-  --ink: #17191C;
-  --muted: #5B6068;
-  --rule: #D6D2C8;
-  --signal: #0F6E6A;
-  --signal-bg: rgba(15, 110, 106, 0.08);
-  --warning: #B5541C;
-  --warning-bg: rgba(181, 84, 28, 0.08);
-  --surface: #ECE8E0;
-  --surface-subtle: #FAF9F6;
-  --terminal-bg: #1A1D20;
-  --terminal-ink: #ECEAE4;
-  --diff-del-bg: rgba(181, 84, 28, 0.12);
-  --diff-del-text: #8C370B;
-  --diff-add-bg: rgba(15, 110, 106, 0.12);
-  --diff-add-text: #0B4F4C;
-}
-
-[data-theme="dark"] {
-  --bg: #101214;
-  --ink: #E7E4DD;
-  --muted: #9AA0A8;
-  --rule: #2A2E33;
-  --signal: #4FB3AC;
-  --signal-bg: rgba(79, 179, 172, 0.1);
-  --warning: #E07A45;
-  --warning-bg: rgba(224, 122, 69, 0.1);
-  --surface: #181B1F;
-  --surface-subtle: #14171A;
-  --terminal-bg: #0B0D0E;
-  --terminal-ink: #E7E4DD;
+  --surface: #0B111C;
+  --surface-subtle: rgba(10, 15, 26, 0.78);   /* a cockpit display over the stars */
+  --terminal-bg: #03050A;
+  --terminal-ink: #ECE6D8;
   --diff-del-bg: rgba(224, 122, 69, 0.18);
   --diff-del-text: #FFA575;
-  --diff-add-bg: rgba(79, 179, 172, 0.18);
-  --diff-add-text: #7FE5DE;
+  --diff-add-bg: rgba(233, 180, 76, 0.16);
+  --diff-add-text: #F5D48E;
+
+  --nav-bg: rgba(5, 7, 13, 0.72);
+  --panel-edge: rgba(233, 180, 76, 0.6);
+  --glow: rgba(233, 180, 76, 0.30);
+  --stars: 1;              /* starfield opacity */
+}
+
+[data-theme="light"] {
+  --bg: #E9ECF1;           /* the archive by daylight: cool, not cream */
+  --ink: #0D1322;
+  --muted: #545E72;
+  --rule: #C6CDD9;
+  --signal: #8A5E0E;       /* gold, darkened to read on light */
+  --signal-bg: rgba(138, 94, 14, 0.08);
+  --other: #345A93;
+  --warning: #B5541C;
+  --warning-bg: rgba(181, 84, 28, 0.08);
+  --surface: #DDE2EA;
+  --surface-subtle: #F5F7FA;
+  --terminal-bg: #111622;
+  --terminal-ink: #ECE6D8;
+  --diff-del-bg: rgba(181, 84, 28, 0.12);
+  --diff-del-text: #8C370B;
+  --diff-add-bg: rgba(138, 94, 14, 0.12);
+  --diff-add-text: #5E3F06;
+  --nav-bg: rgba(233, 236, 241, 0.86);
+  --panel-edge: rgba(138, 94, 14, 0.65);
+  --glow: transparent;
+  --stars: 0;
 }
 
 /* Base Styles */
@@ -121,11 +94,30 @@ body {
   padding: 0;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
   font-weight: 400;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* The starfield: one fixed layer behind everything, static (the two canvas bands carry the motion). Two tiles of
+   randomly placed stars (css/stars-*.svg, seeded) at sizes 640 and 1031, so no row or column ever lines up; two faint
+   nebulae, gold and blue. Hidden in the light theme via --stars. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--stars);
+  background-image:
+    url("stars-near.svg"),
+    url("stars-far.svg"),
+    radial-gradient(ellipse 60% 40% at 85% 8%, rgba(233, 180, 76, 0.07), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 8% 62%, rgba(90, 130, 200, 0.08), transparent 70%);
+  background-size: 1031px 1031px, 640px 640px, 100% 100%, 100% 100%;
 }
 
 /* Typography */
@@ -164,6 +156,11 @@ p:last-child {
   margin-bottom: 0;
 }
 
+/* Newsreader is loaded at 400/500/600: bold uses the real 600, never a synthesized 700 */
+strong, b {
+  font-weight: 600;
+}
+
 a {
   color: var(--signal);
   text-decoration: underline;
@@ -181,15 +178,15 @@ a:focus-visible, button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Small uppercase mono labels */
+/* Small uppercase mono labels: the archive's index marks, in gold */
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  letter-spacing: 0.24em;
+  color: var(--signal);
   display: block;
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
 }
 
 .mono {
@@ -215,19 +212,22 @@ a:focus-visible, button:focus-visible {
   padding-bottom: var(--space-8);
 }
 
-/* Rules / Separators */
+/* Rules / Separators: a hairline that fades out at both ends */
 .section-rule {
   border: 0;
-  border-top: 1px solid var(--rule);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rule) 20%, var(--rule) 80%, transparent);
   margin: var(--space-6) 0;
 }
 
-/* Navigation */
+/* Navigation: a translucent bar over the stars */
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--bg);
+  background-color: var(--nav-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
   padding-top: var(--space-2);
   padding-bottom: var(--space-2);
@@ -240,10 +240,11 @@ a:focus-visible, button:focus-visible {
 }
 
 .nav-wordmark {
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
   color: var(--ink);
   text-decoration: none;
   display: flex;
@@ -269,8 +270,10 @@ a:focus-visible, button:focus-visible {
 }
 
 .nav-link {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.15s ease;
@@ -304,18 +307,19 @@ a:focus-visible, button:focus-visible {
   padding-bottom: var(--space-4);
 }
 
+/* The title card: wide capitals, a faint gold glow in deep space (none by daylight). Sized by the viewport so the
+   longest word, SUPERINTELLIGENCE., always fits on one line: in Michroma at 0.04em it measures 16.0em (273px at
+   17.07px, measured 2026-12-07), the container is 100vw minus 2 x 16px, and /17 leaves a 6% margin. */
 .hero-mission {
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  line-height: 1.3;
-  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.05rem, calc((100vw - 2rem) / 17), 3.1rem);
+  line-height: 1.18;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
   color: var(--ink);
-}
-
-@media (min-width: 640px) {
-  .hero-mission {
-    font-size: 2.25rem;
-  }
+  text-shadow: 0 0 28px var(--glow);
 }
 
 .hero-position {
@@ -331,8 +335,8 @@ a:focus-visible, button:focus-visible {
   min-height: calc(100vh - 64px);
   min-height: calc(100svh - 64px);
   overflow: hidden;
-  background: #07090C;
-  color: #E9E6DF;
+  background: #05070D;
+  color: #ECE6D8;
 }
 
 .orbit-canvas {
@@ -349,7 +353,7 @@ a:focus-visible, button:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 50%, rgba(7, 9, 12, 0) 55%, rgba(7, 9, 12, 0.75) 100%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(5, 7, 13, 0) 55%, rgba(5, 7, 13, 0.75) 100%);
 }
 
 /* the legend sits on the bottom edge of the orbit, on the dark ground, so its colors are explicit */
@@ -411,16 +415,53 @@ a:focus-visible, button:focus-visible {
   padding-bottom: var(--space-6);
 }
 
-/* each result: a short headline, one small proof line, one ambitious line (user, 2026-11-20) */
+/* section titles on the homepage: the same title-card capitals as the headline, smaller */
+.achieved h2,
+.join h2 {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 2.6vw, 1.35rem);
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+/* each result: a short headline, one small proof line, one ambitious line (user, 2026-11-20).
+   Kept as archive entries: one spine down the left, one gold node per entry. */
 .achieved h2 + .result {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.result {
+  position: relative;
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--rule);
+}
+
+.result::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 0.55rem;
+  width: 9px;
+  height: 9px;
+  background: var(--signal);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px var(--glow);
 }
 
 .result + .result {
-  margin-top: var(--space-5);
+  margin-top: 0;
+  padding-top: var(--space-6);
+}
+
+.result + .result::before {
+  top: calc(var(--space-6) + 0.55rem);
 }
 
 .result h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
   margin-bottom: var(--space-1);
   text-wrap: balance;
 }
@@ -434,10 +475,22 @@ a:focus-visible, button:focus-visible {
 }
 
 .result-ambition {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
+  font-style: italic;
   line-height: 1.55;
   color: var(--ink);
-  margin: 0;
+  margin: var(--space-2) 0 0;
+}
+
+/* "The ambitious version:" reads as an index mark in front of the line */
+.result-ambition em {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-right: 0.4em;
 }
 
 .achieved .mission-cta {
@@ -445,9 +498,16 @@ a:focus-visible, button:focus-visible {
 }
 
 .mission .hero-mission {
-  font-size: 1.75rem;
-  line-height: 1.2;
   text-wrap: balance;
+}
+
+/* the title card may run wider than the reading column; everything under it keeps the reading width */
+.mission .prose {
+  max-width: none;
+}
+
+.mission .prose > :not(.hero-mission):not(.eyebrow) {
+  max-width: 44rem;
 }
 
 .mission-note {
@@ -459,10 +519,11 @@ a:focus-visible, button:focus-visible {
 
 .mission-cta a {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-style: italic;
   color: var(--signal);
   text-decoration: none;
+  text-shadow: 0 0 18px var(--glow);
 }
 
 .mission-cta a:hover,
@@ -878,18 +939,6 @@ a:focus-visible, button:focus-visible {
   letter-spacing: 0.04em;
 }
 
-@media (min-width: 640px) {
-  .mission .hero-mission {
-    font-size: 2.25rem;
-  }
-}
-
-@media (min-width: 900px) {
-  .mission .hero-mission {
-    font-size: 2.625rem;
-  }
-}
-
 .hero-commands {
   display: flex;
   flex-direction: column;
@@ -929,8 +978,20 @@ a:focus-visible, button:focus-visible {
     font-size: 0.875rem;
   }
 
+  /* Michroma is wide: 1.125rem at 0.32em ran the nav to 405px in a 371px viewport (measured 2026-12-07) */
   .nav-wordmark {
-    font-size: 1.125rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+  }
+
+  .nav-link {
+    letter-spacing: 0.1em;
+  }
+
+  /* below ~340px the links drop to a second row instead of pushing the page sideways */
+  .nav-inner {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
   }
 
   .nav-links li:nth-child(4),
@@ -1420,13 +1481,13 @@ a:focus-visible, button:focus-visible {
   min-height: 72vh;
   min-height: 72svh;
   overflow: hidden;
-  background: #07090C;
-  color: #E9E6DF;
+  background: #05070D;
+  color: #ECE6D8;
   display: flex;
   align-items: flex-end;
 }
 
-.rocket-canvas {
+.jump-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1441,8 +1502,8 @@ a:focus-visible, button:focus-visible {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 60% 45%, rgba(7, 9, 12, 0) 50%, rgba(7, 9, 12, 0.7) 100%),
-    linear-gradient(to top, rgba(7, 9, 12, 0.92) 0%, rgba(7, 9, 12, 0) 45%);
+    radial-gradient(ellipse at 66% 42%, rgba(5, 7, 13, 0) 45%, rgba(5, 7, 13, 0.7) 100%),
+    linear-gradient(to top, rgba(5, 7, 13, 0.94) 0%, rgba(5, 7, 13, 0) 50%);
 }
 
 .destination-copy {
@@ -1454,7 +1515,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .destination-copy .eyebrow {
-  color: #8F949B;
+  color: #E9B44C;
 }
 
 .destination-copy h2 {
@@ -1462,8 +1523,9 @@ a:focus-visible, button:focus-visible {
   font-size: 1.75rem;
   line-height: 1.2;
   max-width: 22ch;
-  color: #E9E6DF;
+  color: #ECE6D8;
   text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(5, 7, 13, 0.9);
   margin: 0;
 }
 
@@ -1477,11 +1539,31 @@ a:focus-visible, button:focus-visible {
    The self-taught climb: press to run (homepage). Without JS the final chart
    shows; with JS it starts at "before" and draws the climb on press.
    ========================================================================== */
+/* every chart is a cockpit display: a dark glass panel over the stars, gold brackets at its four corners */
 .climb {
+  position: relative;
   margin: var(--space-6) 0 var(--space-6);
   padding: var(--space-3) var(--space-3) var(--space-4);
   border: 1px solid var(--rule);
   background: var(--surface-subtle);
+}
+
+.climb::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  --c: var(--panel-edge);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 18px 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px 18px,
+    linear-gradient(var(--c), var(--c)) top right / 18px 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px 18px,
+    linear-gradient(var(--c), var(--c)) bottom left / 18px 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 18px,
+    linear-gradient(var(--c), var(--c)) bottom right / 18px 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 18px;
+  background-repeat: no-repeat;
 }
 
 .climb-head {
@@ -1554,7 +1636,7 @@ a:focus-visible, button:focus-visible {
 
 .climb-num-down {
   font-size: 24px;
-  fill: var(--warning);
+  fill: var(--other);
 }
 
 .climb-label-up {
@@ -1562,7 +1644,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .climb-label-down {
-  fill: var(--warning);
+  fill: var(--other);
 }
 
 .climb-path {
@@ -1573,11 +1655,13 @@ a:focus-visible, button:focus-visible {
 .climb-up {
   stroke: var(--signal);
   stroke-width: 4;
+  filter: drop-shadow(0 0 6px var(--glow));
 }
 
 .climb-down {
-  stroke: var(--warning);
+  stroke: var(--other);
   stroke-width: 2.5;
+  opacity: 0.85;
 }
 
 .climb-dot-start {
@@ -1589,7 +1673,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .climb-dot-down {
-  fill: var(--warning);
+  fill: var(--other);
 }
 
 .climb-actions {
@@ -1600,7 +1684,7 @@ a:focus-visible, button:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   padding: 12px 22px;
   border: 1px solid var(--signal);
@@ -1611,6 +1695,7 @@ a:focus-visible, button:focus-visible {
 
 .climb-run:hover {
   filter: brightness(1.1);
+  box-shadow: 0 0 28px var(--glow);
 }
 
 .climb-run[hidden] {
@@ -1694,7 +1779,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .bar-down {
-  fill: var(--warning);
+  fill: var(--other);
 }
 
 .bar-num-up {
@@ -1704,7 +1789,7 @@ a:focus-visible, button:focus-visible {
 
 .bar-num-down {
   font-size: 28px;
-  fill: var(--warning);
+  fill: var(--other);
 }
 
 /* a second comparison line on one chart: same colour, dashed */
