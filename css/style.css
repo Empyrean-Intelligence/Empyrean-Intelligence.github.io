@@ -1681,3 +1681,33 @@ a:focus-visible, button:focus-visible {
 .compound-num-mid {
   font-size: 20px;
 }
+
+/* bars in the same chart language (2026-12-07): the model's own arm in signal, the comparison in warning */
+.bar-track {
+  fill: var(--surface);
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.bar-up {
+  fill: var(--signal);
+}
+
+.bar-down {
+  fill: var(--warning);
+}
+
+.bar-num-up {
+  font-size: 28px;
+  fill: var(--signal);
+}
+
+.bar-num-down {
+  font-size: 28px;
+  fill: var(--warning);
+}
+
+/* a second comparison line on one chart: same colour, dashed */
+.climb-down-dash {
+  stroke-dasharray: 7 7;
+}

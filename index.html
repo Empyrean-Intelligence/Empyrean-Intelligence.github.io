@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="stylesheet" href="css/style.css?v=25">
 </head>
 <body>
 
@@ -136,11 +136,27 @@
 
           <!-- compounding_outside_bank_v1 verdict SELF-FOUND BEATS OUTSIDE (Kaggle, 2026-12-07), pre-registered: 180 locked
                problems (H3 + fresh H4), trained on its own checked kernels 170 vs the same number from a fixed hand-written
-               generator 150; 25 vs 5, exact McNemar p 0.000325. Text awaits the user's approval. -->
+               generator 150; 25 vs 5, exact McNemar p 0.000325. Text approved and pushed 2026-12-07 (5f166c0). Charts for this and the
+               two results below drawn from the ledger values 2026-12-07; approved by the user 2026-12-07. -->
           <div class="result">
             <h3>What it finds teaches it more than what we hand it.</h3>
             <p class="result-proof">Trained on the same number of checked programs, its own beat ones from our hand-written
               generator: 170 vs 150 of 180 locked problems. The rule was written before the run.</p>
+            <figure class="climb compound">
+              <svg class="climb-svg" viewBox="0 0 560 196" role="img"
+                   aria-label="Of 180 locked problems. Trained on programs it found and checked itself: 170. Trained on the same number from our hand-written generator: 150.">
+                <text class="climb-label climb-label-up" x="40" y="30">its own checked programs</text>
+                <rect class="bar-track" x="40" y="40" width="440" height="30"/>
+                <rect class="bar-up" x="40" y="40" width="415.6" height="30"/>
+                <text class="climb-num bar-num-up" x="492" y="64">170</text>
+                <text class="climb-label climb-label-down" x="40" y="106">our hand-written generator</text>
+                <rect class="bar-track" x="40" y="116" width="440" height="30"/>
+                <rect class="bar-down" x="40" y="116" width="366.7" height="30"/>
+                <text class="climb-num bar-num-down" x="492" y="140">150</text>
+                <text class="climb-tick" x="40" y="182">0</text>
+                <text class="climb-tick" x="480" y="182" text-anchor="end">180 locked problems</text>
+              </svg>
+            </figure>
           </div>
 
           <!-- Short headlines, one proof line each (user-approved text, 2026-11-20). Sources: experience_frontier_free_t4_v1
@@ -182,6 +198,28 @@
             <h3>The reward decides what it learns.</h3>
             <p class="result-proof">Same training, only the reward changed: a correct checker took a skill from 5 to 15 of 100;
               a coin-flip reward took it to 0.</p>
+            <figure class="climb compound">
+              <svg class="climb-svg" viewBox="0 0 560 300" role="img"
+                   aria-label="A skill at 5 of 100. Same training: with a correct checker as the reward it reached 15; with a coin-flip reward, 0.">
+                <line class="climb-grid" x1="40" y1="30" x2="380" y2="30"/>
+                <line class="climb-grid" x1="40" y1="88" x2="380" y2="88"/>
+                <line class="climb-grid" x1="40" y1="146" x2="380" y2="146"/>
+                <line class="climb-grid" x1="40" y1="204" x2="380" y2="204"/>
+                <line class="climb-axis" x1="40" y1="262" x2="380" y2="262"/>
+                <text class="climb-tick" x="60" y="290" text-anchor="middle">before</text>
+                <text class="climb-tick" x="360" y="290" text-anchor="middle">after</text>
+                <path class="climb-path climb-up" d="M60 204 L360 88"/>
+                <path class="climb-path climb-down" d="M60 204 L360 262"/>
+                <circle class="climb-dot-start" cx="60" cy="204" r="6"/>
+                <text class="climb-num climb-num-start" x="44" y="212" text-anchor="end">5</text>
+                <circle class="climb-dot-up" cx="360" cy="88" r="7"/>
+                <text class="climb-num climb-num-up" x="378" y="100">15</text>
+                <circle class="climb-dot-down" cx="360" cy="262" r="5"/>
+                <text class="climb-num climb-num-down" x="378" y="270">0</text>
+                <text class="climb-label climb-label-up" x="378" y="124">correct checker</text>
+                <text class="climb-label climb-label-down" x="378" y="240">coin-flip reward</text>
+              </svg>
+            </figure>
             <p class="result-ambition"><em>The ambitious version:</em> rewards a self-improving system cannot fool.</p>
           </div>
 
@@ -189,6 +227,47 @@
             <h3>Self-teaching breaks on its own problems.</h3>
             <p class="result-proof">Starting at 0.62: problems from outside took it to 0.82; its own problems, every answer
               checked, to 0.35; its own, graded by itself, to 0.27.</p>
+            <figure class="climb compound">
+              <svg class="climb-svg" viewBox="0 0 560 300" role="img"
+                   aria-label="Score on harder unseen problems over five generations, starting at 0.62. Training on problems from outside: 0.82. On its own problems, every answer checked: 0.35. On its own problems, graded by itself: 0.27.">
+                <line class="climb-grid" x1="40" y1="30" x2="380" y2="30"/>
+                <line class="climb-grid" x1="40" y1="88" x2="380" y2="88"/>
+                <line class="climb-grid" x1="40" y1="146" x2="380" y2="146"/>
+                <line class="climb-grid" x1="40" y1="204" x2="380" y2="204"/>
+                <line class="climb-axis" x1="40" y1="262" x2="380" y2="262"/>
+                <text class="climb-tick" x="60" y="290" text-anchor="middle">start</text>
+                <text class="climb-tick" x="180" y="290" text-anchor="middle">2</text>
+                <text class="climb-tick" x="300" y="290" text-anchor="middle">4</text>
+                <text class="climb-tick" x="360" y="290" text-anchor="middle">5</text>
+                <text class="climb-tick" x="376" y="290">generations</text>
+                <path class="climb-path climb-down climb-down-dash" d="M60 118.7 L120 141.4 L180 232.4 L240 223 L300 212.7 L360 200.5"/>
+                <path class="climb-path climb-down" d="M60 118.7 L120 139.4 L180 226.4 L240 178.1 L300 166.1 L360 181.8"/>
+                <path class="climb-path climb-up" d="M60 118.7 L120 87.4 L180 84.5 L240 77.2 L300 69.6 L360 71.8"/>
+                <circle class="climb-dot-up" cx="120" cy="87.4" r="3.5"/>
+                <circle class="climb-dot-up" cx="180" cy="84.5" r="3.5"/>
+                <circle class="climb-dot-up" cx="240" cy="77.2" r="3.5"/>
+                <circle class="climb-dot-up" cx="300" cy="69.6" r="3.5"/>
+                <circle class="climb-dot-down" cx="120" cy="139.4" r="3.5"/>
+                <circle class="climb-dot-down" cx="180" cy="226.4" r="3.5"/>
+                <circle class="climb-dot-down" cx="240" cy="178.1" r="3.5"/>
+                <circle class="climb-dot-down" cx="300" cy="166.1" r="3.5"/>
+                <circle class="climb-dot-down" cx="120" cy="141.4" r="3.5"/>
+                <circle class="climb-dot-down" cx="180" cy="232.4" r="3.5"/>
+                <circle class="climb-dot-down" cx="240" cy="223" r="3.5"/>
+                <circle class="climb-dot-down" cx="300" cy="212.7" r="3.5"/>
+                <circle class="climb-dot-start" cx="60" cy="118.7" r="6"/>
+                <text class="climb-num climb-num-start" x="44" y="126.7" text-anchor="end">0.62</text>
+                <circle class="climb-dot-up" cx="360" cy="71.8" r="7"/>
+                <text class="climb-num climb-num-up" x="378" y="83.8">0.82</text>
+                <text class="climb-label climb-label-up" x="378" y="107.8">problems from outside</text>
+                <circle class="climb-dot-down" cx="360" cy="181.8" r="5"/>
+                <text class="climb-num climb-num-down" x="378" y="185.8">0.35</text>
+                <text class="climb-label climb-label-down" x="300" y="150.1" text-anchor="middle">its own, checked</text>
+                <circle class="climb-dot-down" cx="360" cy="200.5" r="5"/>
+                <text class="climb-num climb-num-down" x="378" y="222.5">0.27</text>
+                <text class="climb-label climb-label-down" x="290" y="250" text-anchor="middle">its own, self-graded</text>
+              </svg>
+            </figure>
             <p class="result-ambition"><em>The ambitious version:</em> the first loop that poses its own problems and keeps
               climbing. That is the self-improvement loop, closed.</p>
           </div>
