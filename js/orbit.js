@@ -22,7 +22,7 @@
   var bodies = [
     { key: 'verify', name: 'Verification', short: 'Verification', role: 'the engine',
       status: 'The engine: checks that cannot be fooled. Shipped tools and audits.',
-      rgb: RGB.teal, orbit: 0.22, size: 6, slot: 0 },
+      rgb: RGB.teal, orbit: 0.27, size: 7, slot: 0 },   // was 0.22 / 6: inside the sun's glow (radius 0.3), washed out
     { key: 'sample', name: 'Sample efficiency', short: 'Efficiency', role: 'more from every attempt',
       status: 'More learned from each verified attempt: research',
       rgb: RGB.sky, orbit: 0.40, size: 7, slot: 2 },
@@ -241,17 +241,59 @@
     return false;
   }
 
-  // Labels are placed last. The sun's name always shows; a planet's name fades out while it would touch
-  // another label or the screen edge, and fades back once the orbits carry them apart. Nothing is ever stacked.
+  // Verification orbits inside the sun's own label, so none of the four spots around the planet is ever free and its
+  // name faded out nearly all the time (seen 2026-12-07). Its name therefore has fixed places of its own: beside the
+  // sun's name on the planet's side, else the other side, else under the sun's name (narrow screens); a hairline in
+  // its colour joins it to the planet. It is placed right after the sun, so it is never the label that gives way.
+  function placeVerify(boxes) {
+    var v = null;
+    bodies.forEach(function (b) { if (b.key === 'verify') v = b; });
+    if (!v) return;
+    var sun = boxes[0], size = narrow ? 9 : 10;
+    var text = (narrow ? v.short : v.name).toUpperCase(), sub = narrow ? '' : v.role;
+    var half = (labelBox(text, 0, 0, size, sub).r - labelBox(text, 0, 0, size, sub).l) / 2;
+    var off = v.x - cx;
+    // the planet's side, with hysteresis so the name does not hop back and forth as the planet crosses the middle
+    if (v.side === undefined) v.side = off >= 0 ? 1 : -1;
+    else if (off * v.side < -v.orbit * R * 0.3) v.side = -v.side;
+    var sunHalf = (sun.r - sun.l) / 2, rowY = sun.t + 10 + size + 3;
+    var spots = [
+      { x: cx + v.side * (sunHalf + half), y: rowY, ax: -v.side },
+      { x: cx - v.side * (sunHalf + half), y: rowY, ax: v.side },
+      { x: cx, y: sun.b + size + 10, ax: 0 }
+    ];
+    var at = spots[2];
+    for (var i = 0; i < spots.length; i++) {
+      var c = labelBox(text, spots[i].x, spots[i].y, size, sub);
+      if (!clashes(c, boxes) && c.l >= 8 && c.r <= W - 8 && c.b <= H - 8) { at = spots[i]; break; }
+    }
+    var target = hovered === v ? 1 : 0.8;
+    v.la = reduce ? target : v.la + (target - v.la) * Math.min(1, lastDt * 4);
+    boxes.push(labelBox(text, at.x, at.y, size, sub));
+    // hairline from the planet to the near edge of the name
+    var tx = at.ax ? at.x + at.ax * (half - 12) : at.x, ty = at.ax ? at.y - size * 0.35 : at.y - size - 4;
+    var dx = tx - v.x, dy = ty - v.y, dl = Math.hypot(dx, dy);
+    if (dl > v.s + 10) {
+      ctx.strokeStyle = 'rgba(' + v.rgb + ',' + (0.45 * v.la).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(v.x + dx / dl * (v.s + 3), v.y + dy / dl * (v.s + 3)); ctx.lineTo(tx, ty); ctx.stroke();
+    }
+    label(text, at.x, at.y, v.la.toFixed(3), 'center', size);
+    if (sub) subLabel(sub, at.x, at.y + size + 7, (v.la * 0.7).toFixed(3), size + 3);
+  }
+
+  // Labels are placed last. The sun's name always shows, then Verification's (placeVerify); any other planet's name
+  // fades out while it would touch another label or the screen edge, and fades back once the orbits carry them
+  // apart. Nothing is ever stacked.
   function drawLabels() {
     var boxes = [];
     var sunSize = narrow ? 11 : 13, sunY = cy + R * 0.036 + 28, sunSub = 'where all five point';
     boxes.push(labelBox('SUPERINTELLIGENCE', cx, sunY, sunSize, sunSub));
     label('SUPERINTELLIGENCE', cx, sunY, hovered === 'sun' ? 1 : 0.92, 'center', sunSize);
     subLabel(sunSub, cx, sunY + sunSize + 8, 0.55, sunSize + 2);
-    // Verification is placed first: it orbits next to the sun's name and is the one label that must not vanish.
-    var front = bodies.slice().sort(function (a, b) {
-      return (hovered === b) - (hovered === a) || (b.key === 'verify') - (a.key === 'verify') || b.z - a.z;
+    placeVerify(boxes);
+    var front = bodies.filter(function (b) { return b.key !== 'verify'; }).sort(function (a, b) {
+      return (hovered === b) - (hovered === a) || b.z - a.z;
     });
     front.forEach(function (b) {
       var text = (narrow ? b.short : b.name).toUpperCase(), size = narrow ? 9 : 10;
