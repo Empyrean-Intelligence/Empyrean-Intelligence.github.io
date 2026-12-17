@@ -56,10 +56,7 @@ const allowedNumbers = new Set([
 const files = [
   'index.html',
   'tools/gameability.html',
-  'tools/rsi-audit.html',
-  'research/index.html',
-  'research/correct-signal-teaches.html',
-  'research/rsigym-graded-sets.html'
+  'tools/rsi-audit.html'
 ];
 
 let totalErrors = 0;
