@@ -7,8 +7,6 @@ Public website for **Empyrean Intelligence**, machines that learn from experienc
 ## Files Created
 
 - `index.html`: Main page containing mission, position, install lines with terminal copy buttons, release measurement cards, five problems list, principles, release cadence, and contact placeholders.
-- `tools/gameability.html`: Dedicated documentation for `gameability` v0.2, including the full scoreboard table with intervals, 5-step methodology, example output diff, limits, and reproduction commands.
-- `tools/rsi-audit.html`: Dedicated documentation for `rsi-audit` v0.1, detailing the five checks with example outputs, the 12-item card checklist graphic, limits, and audit write-up placeholders.
 - `method.html`: Detailed research principles covering pre-registration, two independent routes, measurement vs inference labelling, notifying authors first, and publishing negative results.
 - `css/style.css`: Design system based on a lab notebook / instrument panel with light & dark theme CSS custom properties, Newsreader, Inter Tight, and JetBrains Mono typography, measurement card and interval bar graphics, diff blocks, and 12-item checklist.
 - `js/main.js`: Plain client-side JavaScript for terminal copy buttons, dark/light theme toggle, and typing animation respecting `prefers-reduced-motion`. Zero tracking or external dependencies.

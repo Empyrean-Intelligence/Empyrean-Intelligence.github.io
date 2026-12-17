@@ -54,9 +54,7 @@ const allowedNumbers = new Set([
 ]);
 
 const files = [
-  'index.html',
-  'tools/gameability.html',
-  'tools/rsi-audit.html'
+  'index.html'
 ];
 
 let totalErrors = 0;
