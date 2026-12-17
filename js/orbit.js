@@ -21,16 +21,16 @@
   // inner to outer. `slot` spreads them around the circle: neighbouring orbits sit 144 degrees apart
   var bodies = [
     { key: 'verify', name: 'Verification', short: 'Verification', role: 'the engine',
-      status: 'The engine: checks that cannot be fooled. Shipped tools and audits.',
+      status: 'The engine: checks that cannot be fooled',
       rgb: RGB.teal, orbit: 0.27, size: 7, slot: 0 },   // was 0.22 / 6: inside the sun's glow (radius 0.3), washed out
     { key: 'sample', name: 'Sample efficiency', short: 'Efficiency', role: 'more from every attempt',
       status: 'More learned from each verified attempt: research',
       rgb: RGB.sky, orbit: 0.40, size: 7, slot: 2 },
     { key: 'continual', name: 'Continual learning', short: 'Continual', role: 'keeps what it learns',
-      status: 'Keeps every verified gain: research, three null results so far',
+      status: 'Keeps every verified gain',
       rgb: RGB.gold, orbit: 0.57, size: 8.5, slot: 4 },
     { key: 'experience', name: 'Experiential learning', short: 'Experience', role: 'teaches itself',
-      status: 'Teaches itself past the human frontier: built, first run pending',
+      status: 'Teaches itself past the human frontier',
       rgb: RGB.violet, orbit: 0.79, size: 10, slot: 1 },
     { key: 'rsi', name: 'Recursive self-improvement', short: 'RSI', role: 'improves the learner',
       status: 'The loop improves the learner itself: research',
